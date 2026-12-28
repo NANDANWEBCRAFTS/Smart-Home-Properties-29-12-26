@@ -1,0 +1,526 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------------------
+   Material Symbols Outlined (icon font)
+--------------------------------------------------------------------------- */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Theme toggle icons (driven by the `dark` class on <html>)
+--------------------------------------------------------------------------- */
+html.dark .theme-icon-light {
+  display: none;
+}
+
+html:not(.dark) .theme-icon-dark {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Light-token pages (Home, About, Contact) — dark-mode colour mapping
+--------------------------------------------------------------------------- */
+html.dark .bg-light-surface {
+  background-color: #0f0f10 !important;
+}
+
+html.dark .bg-light-surface-container-low {
+  background-color: #16171a !important;
+}
+
+html.dark .bg-light-surface-container,
+html.dark .bg-light-surface-container-lowest {
+  background-color: #1e2024 !important;
+}
+
+html.dark .text-light-on-surface {
+  color: #f5f0e6 !important;
+}
+
+html.dark .text-light-on-surface-variant {
+  color: #d0c5af !important;
+}
+
+html.dark .text-light-primary,
+html.dark .hover\:text-light-primary:hover {
+  color: #f2ca50 !important;
+}
+
+html.dark .text-light-outline {
+  color: #99907c !important;
+}
+
+html.dark .border-light-outline-variant {
+  border-color: #4d4635 !important;
+}
+
+html.dark .border-light-outline-variant\/50 {
+  border-color: rgba(77, 70, 53, 0.5) !important;
+}
+
+html.dark .border-light-outline-variant\/40 {
+  border-color: rgba(77, 70, 53, 0.4) !important;
+}
+
+html.dark .bg-light-primary {
+  background-color: #f2ca50 !important;
+}
+
+html.dark .text-light-on-primary {
+  color: #241a00 !important;
+}
+
+html.dark .text-light-error {
+  color: #f2b8b5 !important;
+}
+
+html.dark .placeholder\:text-light-on-surface-variant\/60::placeholder {
+  color: rgba(208, 197, 175, 0.6) !important;
+}
+
+html.dark footer.bg-dark-surface\/10 {
+  background-color: rgba(30, 32, 36, 0.35) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal
+   Gated behind the `.js` class set by the inline head script, so sections stay
+   fully visible if scripting is disabled or fails to load.
+--------------------------------------------------------------------------- */
+.js .reveal-section {
+  opacity: 0;
+  transform: translateY(28px) scale(0.99);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.js .reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.js .reveal-stagger {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .reveal-section.is-visible .reveal-stagger {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------------------------
+   Live wallpaper — animated architectural line drawings
+--------------------------------------------------------------------------- */
+.arch-line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: archDraw 16s ease-in-out infinite;
+}
+
+.arch-line-delay-1 {
+  animation-delay: -5.5s;
+}
+
+.arch-line-delay-2 {
+  animation-delay: -11s;
+}
+
+@keyframes archDraw {
+  0% {
+    stroke-dashoffset: 1200;
+    opacity: 0.05;
+  }
+  45% {
+    stroke-dashoffset: 0;
+    opacity: 0.2;
+  }
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: -1200;
+    opacity: 0.05;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Ambient live background — soft drifting glows over every section
+---------------------------------------------------------------------------- */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0.4;
+  will-change: transform, opacity;
+  animation:
+    ambientBreath 16s ease-in-out infinite alternate,
+    ambientDrift 28s ease-in-out infinite alternate;
+}
+
+.ambient-orb-1 {
+  width: 72vmax;
+  height: 72vmax;
+  top: -30vmax;
+  left: -22vmax;
+  background: radial-gradient(
+    circle at center,
+    rgba(212, 175, 55, 0.15) 0%,
+    rgba(212, 175, 55, 0.05) 38%,
+    transparent 68%
+  );
+  animation-duration: 15s, 30s;
+}
+
+.ambient-orb-2 {
+  width: 62vmax;
+  height: 62vmax;
+  right: -20vmax;
+  bottom: -28vmax;
+  background: radial-gradient(
+    circle at center,
+    rgba(110, 126, 152, 0.11) 0%,
+    rgba(110, 126, 152, 0.04) 40%,
+    transparent 70%
+  );
+  animation-duration: 19s, 34s;
+  animation-delay: -6s, -10s;
+}
+
+.ambient-orb-3 {
+  width: 52vmax;
+  height: 52vmax;
+  top: 22%;
+  left: 28%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 250, 236, 0.34) 0%,
+    rgba(255, 250, 236, 0.1) 40%,
+    transparent 70%
+  );
+  animation-duration: 13s, 24s;
+  animation-delay: -3s, -14s;
+}
+
+html.dark .ambient-orb-1 {
+  background: radial-gradient(
+    circle at center,
+    rgba(242, 202, 80, 0.11) 0%,
+    rgba(242, 202, 80, 0.04) 38%,
+    transparent 68%
+  );
+}
+
+html.dark .ambient-orb-2 {
+  background: radial-gradient(
+    circle at center,
+    rgba(52, 72, 108, 0.24) 0%,
+    rgba(52, 72, 108, 0.08) 40%,
+    transparent 70%
+  );
+}
+
+html.dark .ambient-orb-3 {
+  background: radial-gradient(
+    circle at center,
+    rgba(212, 175, 55, 0.08) 0%,
+    rgba(212, 175, 55, 0.03) 40%,
+    transparent 70%
+  );
+}
+
+@keyframes ambientBreath {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+@keyframes ambientDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6vw, 5vh, 0) scale(1.12);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Magnetic buttons & cards
+--------------------------------------------------------------------------- */
+.magnetic-btn {
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 350ms ease,
+    border-color 350ms ease,
+    color 350ms ease,
+    box-shadow 400ms ease;
+  will-change: transform;
+}
+
+.magnetic-btn:hover {
+  box-shadow: 0 10px 28px -8px rgba(212, 175, 55, 0.32);
+}
+
+.magnetic-box {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 400ms ease,
+    box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 400ms ease;
+  will-change: transform;
+}
+
+.magnetic-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(242, 202, 80, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.magnetic-box:hover::after {
+  opacity: 1;
+}
+
+.smooth-card {
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 400ms ease,
+    box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 400ms ease;
+}
+
+.smooth-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px -14px rgba(15, 15, 16, 0.16);
+}
+
+/* ---------------------------------------------------------------------------
+   Architectural Showcase deck + 3D flip cards
+--------------------------------------------------------------------------- */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.showcase-deck {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.showcase-card {
+  position: relative;
+  min-width: 0;
+  z-index: 1;
+}
+
+.showcase-img {
+  filter: grayscale(100%) contrast(1.04) brightness(0.96);
+  transition:
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter, transform;
+}
+
+.showcase-card:hover .showcase-img,
+.showcase-card:focus-visible .showcase-img,
+.showcase-card:focus-within .showcase-img {
+  filter: grayscale(0%) contrast(1) brightness(1);
+  transform: scale(1.05);
+}
+
+@media (min-width: 640px) {
+  .showcase-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .showcase-deck {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 1.75rem 0;
+  }
+
+  .showcase-card {
+    flex: 1 1 0;
+    transform: translate3d(0, var(--deck-y, 0px), 0) rotate(var(--deck-rot, 0deg));
+    transition:
+      transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin-left 850ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 500ms ease;
+    will-change: transform, margin-left;
+  }
+
+  .showcase-card:nth-child(1) {
+    --deck-rot: -4deg;
+    --deck-y: 24px;
+  }
+
+  .showcase-card:nth-child(2) {
+    --deck-rot: -1.25deg;
+    --deck-y: -4px;
+  }
+
+  .showcase-card:nth-child(3) {
+    --deck-rot: 1.25deg;
+    --deck-y: -4px;
+  }
+
+  .showcase-card:nth-child(4) {
+    --deck-rot: 4deg;
+    --deck-y: 24px;
+  }
+
+  .showcase-card + .showcase-card {
+    margin-left: -34px;
+  }
+
+  /* Hovering the deck straightens and colourises the whole row */
+  .showcase-deck:hover .showcase-card,
+  .showcase-deck:focus-within .showcase-card {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    margin-left: 20px;
+  }
+
+  .showcase-deck:hover .showcase-card:first-child,
+  .showcase-deck:focus-within .showcase-card:first-child {
+    margin-left: 0;
+  }
+
+  .showcase-deck:hover .showcase-card .showcase-img,
+  .showcase-deck:focus-within .showcase-card .showcase-img {
+    filter: grayscale(0%) contrast(1) brightness(1);
+  }
+
+  /* The hovered card lifts forward once the row is aligned */
+  .showcase-deck:hover .showcase-card:hover,
+  .showcase-deck:focus-within .showcase-card:hover,
+  .showcase-deck:focus-within .showcase-card:focus-visible {
+    z-index: 2;
+    transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.035);
+    box-shadow: 0 28px 52px -22px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-section,
+  .js .reveal-stagger {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .arch-line {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 0.12;
+  }
+
+  .ambient-orb {
+    animation: none;
+    opacity: 0.45;
+  }
+
+  .flip-inner,
+  .magnetic-btn,
+  .magnetic-box,
+  .smooth-card,
+  .showcase-card,
+  .showcase-img {
+    transition: none !important;
+  }
+
+  .magnetic-box {
+    transform: none !important;
+  }
+
+  .magnetic-box::after {
+    display: none;
+  }
+
+  .showcase-card {
+    transform: none !important;
+    margin-left: 0 !important;
+  }
+}
