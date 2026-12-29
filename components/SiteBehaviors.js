@@ -42,25 +42,6 @@ export default function SiteBehaviors() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(pointer: fine)').matches;
 
-    // A single soft dot tracks the mouse pointer without leaving a trail.
-    const cursorDot = document.querySelector('.cursor-dot');
-    if (cursorDot && finePointer && !prefersReduced) {
-      const handlePointerMove = (event) => {
-        cursorDot.style.left = `${event.clientX}px`;
-        cursorDot.style.top = `${event.clientY}px`;
-        cursorDot.classList.add('is-active');
-      };
-      const hideCursorDot = () => cursorDot.classList.remove('is-active');
-
-      window.addEventListener('pointermove', handlePointerMove, { passive: true });
-      document.documentElement.addEventListener('pointerleave', hideCursorDot);
-      cleanups.push(() => {
-        window.removeEventListener('pointermove', handlePointerMove);
-        document.documentElement.removeEventListener('pointerleave', hideCursorDot);
-        cursorDot.classList.remove('is-active');
-      });
-    }
-
     // Scroll the showcase deck while the pointer rests near either edge.
     const showcaseDeck = document.querySelector('.showcase-deck');
     if (showcaseDeck) {
