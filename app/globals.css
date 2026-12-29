@@ -37,6 +37,13 @@ body {
   display: none !important;
 }
 
+.robot-pupil {
+  transform: translate(var(--look-x, 0px), var(--look-y, 0px));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 120ms ease-out;
+}
+
 /* ---------------------------------------------------------------------------
    Theme toggle icons (driven by the `dark` class on <html>)
 --------------------------------------------------------------------------- */
@@ -239,8 +246,8 @@ html.dark footer.bg-dark-surface\/10 {
   left: 28%;
   background: radial-gradient(
     circle at center,
-    rgba(255, 250, 236, 0.34) 0%,
-    rgba(255, 250, 236, 0.1) 40%,
+    rgba(255, 250, 236, 0.12) 0%,
+    rgba(255, 250, 236, 0.04) 40%,
     transparent 70%
   );
   animation-duration: 13s, 24s;
@@ -373,17 +380,32 @@ html.dark .ambient-orb-3 {
 }
 
 .showcase-img {
-  filter: grayscale(100%) contrast(1.04) brightness(0.96);
+  filter: blur(3px) saturate(1.08) contrast(1.02) brightness(0.96);
   transition:
     filter 900ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: filter, transform;
 }
 
+.reviews-marquee-track {
+  animation: reviews-scroll 42s linear infinite;
+}
+
+.reviews-marquee:hover .reviews-marquee-track,
+.reviews-marquee:focus-within .reviews-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .showcase-card:hover .showcase-img,
 .showcase-card:focus-visible .showcase-img,
 .showcase-card:focus-within .showcase-img {
-  filter: grayscale(0%) contrast(1) brightness(1);
+  filter: blur(0) saturate(1) contrast(1) brightness(1);
   transform: scale(1.05);
 }
 
@@ -435,7 +457,7 @@ html.dark .ambient-orb-3 {
     margin-left: -34px;
   }
 
-  /* Hovering the deck straightens and colourises the whole row */
+  /* Hovering the deck straightens and reveals the whole row */
   .showcase-deck:hover .showcase-card,
   .showcase-deck:focus-within .showcase-card {
     transform: translate3d(0, 0, 0) rotate(0deg);
@@ -449,7 +471,7 @@ html.dark .ambient-orb-3 {
 
   .showcase-deck:hover .showcase-card .showcase-img,
   .showcase-deck:focus-within .showcase-card .showcase-img {
-    filter: grayscale(0%) contrast(1) brightness(1);
+    filter: blur(0) saturate(1) contrast(1) brightness(1);
   }
 
   /* The hovered card lifts forward once the row is aligned */
@@ -509,6 +531,10 @@ html.dark .ambient-orb-3 {
   .showcase-card,
   .showcase-img {
     transition: none !important;
+  }
+
+  .reviews-marquee-track {
+    animation: none;
   }
 
   .magnetic-box {

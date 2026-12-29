@@ -2,6 +2,7 @@ import Link from 'next/link';
 import ArchitectureBackdrop from '@/components/ArchitectureBackdrop';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import { PropertySearchForm } from '@/components/PropertySearch';
 import SocialLinks from '@/components/SocialLinks';
 import { IMG } from '@/lib/images';
 import { buildPageJsonLd } from '@/lib/schema';
@@ -156,6 +157,10 @@ export default function HomePage() {
             </div>
           </section>
 
+          <section className="relative z-30 -mt-gutter-xl mx-auto w-full max-w-7xl px-gutter-md md:px-gutter-xl">
+            <PropertySearchForm compact />
+          </section>
+
           {/* B. Company Introduction */}
           <section className="reveal-section py-section-lg bg-light-surface text-light-on-surface">
             <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -236,34 +241,22 @@ export default function HomePage() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-                {PILLARS.map((pillar, index) => (
-                  <article
+              <ul className="grid grid-cols-1 gap-x-section-sm md:grid-cols-2">
+                {PILLARS.map((pillar) => (
+                  <li
                     key={pillar.title}
-                    className={`magnetic-box smooth-card reveal-stagger h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant hover:border-accent/60 p-gutter-xl flex flex-col gap-gutter-md${
-                      pillar.wide ? ' md:col-span-2 lg:col-span-2' : ''
-                    }`}
-                    style={{ transitionDelay: `${Math.min(index * 85, 340)}ms` }}
+                    className={`flex items-start gap-gutter-md border-b border-light-outline-variant/50 py-gutter-lg${pillar.wide ? ' md:col-span-2' : ''}`}
                   >
-                    <span
-                      className="material-symbols-outlined text-headline-md text-light-primary"
-                      aria-hidden="true"
-                    >
+                    <span className="material-symbols-outlined mt-1 text-title-lg text-light-primary" aria-hidden="true">
                       {pillar.icon}
                     </span>
-                    <h3 className="font-title text-title-lg text-light-on-surface">
-                      {pillar.title}
-                    </h3>
-                    <p
-                      className={`font-body text-body-md text-light-on-surface-variant${
-                        pillar.wide ? ' max-w-prose' : ''
-                      }`}
-                    >
-                      {pillar.text}
-                    </p>
-                  </article>
+                    <div className="flex flex-col gap-gutter-xs">
+                      <h3 className="font-title text-title-lg text-light-on-surface">{pillar.title}</h3>
+                      <p className="max-w-prose font-body text-body-md text-light-on-surface-variant">{pillar.text}</p>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </section>
 

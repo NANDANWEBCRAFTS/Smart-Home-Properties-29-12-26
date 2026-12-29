@@ -51,7 +51,7 @@ export default function Header() {
   return (
     <header
       id="site-header"
-      className="absolute top-0 inset-x-0 z-50 transition-colors duration-state-change bg-dark-surface/25 backdrop-blur-sm border-b border-dark-on-surface/10"
+      className="fixed top-0 inset-x-0 z-50 transition-colors duration-state-change bg-dark-surface/90 backdrop-blur-md border-b border-dark-on-surface/10"
     >
       <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
         <Link
@@ -115,7 +115,8 @@ export default function Header() {
               strokeWidth="1.8"
               aria-hidden="true"
             >
-              <circle cx="12" cy="12" r="7" />
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
             </svg>
             <svg
               className="theme-icon-dark w-5 h-5"
@@ -126,7 +127,7 @@ export default function Header() {
               strokeLinecap="round"
               aria-hidden="true"
             >
-              <path d="M16.5 6.5A7 7 0 1 0 16.5 17.5" />
+              <path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.5 8.5 0 1 0 20.5 15.4Z" />
             </svg>
           </button>
 
@@ -146,6 +147,14 @@ export default function Header() {
               {menuOpen ? 'close' : 'menu'}
             </span>
           </button>
+
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center rounded-full bg-accent px-gutter-md py-gutter-xs font-label text-label-sm text-dark-surface transition-colors hover:bg-accent-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-gutter-lg sm:py-gutter-sm sm:text-label-md"
+          >
+            <span className="sm:hidden">Enquire</span>
+            <span className="hidden sm:inline">Enquire Now</span>
+          </Link>
         </div>
       </div>
 

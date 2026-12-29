@@ -82,11 +82,11 @@ export default function SiteBehaviors() {
           const py = (event.clientY - restRect.top) / restRect.height;
           const dx = Math.max(-1, Math.min(1, (px - 0.5) * 2));
           const dy = Math.max(-1, Math.min(1, (py - 0.5) * 2));
-          const tilt = 3.2;
-          const shiftX = dx * 6;
-          const shiftY = dy * 5 - 3;
-          box.style.transitionDuration = '160ms';
-          box.style.transform = `perspective(900px) translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0) rotateX(${(-dy * tilt).toFixed(2)}deg) rotateY(${(dx * tilt).toFixed(2)}deg)`;
+          const tilt = 7.5;
+          const shiftX = dx * 12;
+          const shiftY = dy * 10 - 5;
+          box.style.transitionDuration = '120ms';
+          box.style.transform = `perspective(900px) translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 8px) rotateX(${(-dy * tilt).toFixed(2)}deg) rotateY(${(dx * tilt).toFixed(2)}deg)`;
           box.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
           box.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
         };

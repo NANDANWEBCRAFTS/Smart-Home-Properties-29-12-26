@@ -49,8 +49,6 @@ export const metadata = {
   },
   description: HOME_DESCRIPTION,
   applicationName: SITE.name,
-  authors: [{ name: 'nandanwebcrafts', url: 'https://nandanwebcrafts.in' }],
-  creator: 'nandanwebcrafts',
   publisher: SITE.name,
   category: 'Real Estate',
   keywords: [
