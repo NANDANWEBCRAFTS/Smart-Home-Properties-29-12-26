@@ -111,8 +111,8 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B0D12' },
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#081426' },
   ],
 };
 
@@ -139,6 +139,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-dark-on-primary">
+        <div className="cursor-dot" aria-hidden="true" />
         {/* Subtle ambient live background (adapts to light/dark theme in CSS) */}
         <div className="ambient-backdrop" aria-hidden="true">
           <span className="ambient-orb ambient-orb-1" />

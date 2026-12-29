@@ -51,7 +51,7 @@ export default function Header() {
   return (
     <header
       id="site-header"
-      className="fixed top-0 inset-x-0 z-50 transition-colors duration-state-change bg-dark-surface/90 backdrop-blur-md border-b border-dark-on-surface/10"
+      className="header-glass fixed top-0 inset-x-0 z-50 transition-colors duration-state-change border-b border-dark-on-surface/10"
     >
       <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
         <Link
@@ -69,7 +69,7 @@ export default function Header() {
             <span className="font-headline text-title-md text-dark-on-surface tracking-wide leading-tight">
               SMART HOME
             </span>
-            <span className="font-label text-label-sm text-dark-on-surface uppercase tracking-widest leading-tight">
+            <span className="font-label text-label-sm text-[#D6A84F] uppercase tracking-widest leading-tight">
               Properties
             </span>
           </div>

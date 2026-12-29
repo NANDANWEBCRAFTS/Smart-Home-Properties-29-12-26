@@ -8,17 +8,17 @@
 :root {
   color-scheme: light;
 
-  /* Ink Blue theme tokens */
-  --bg-primary: #F8FAFC;
+  /* Vivodha-inspired teal, navy and white theme tokens */
+  --bg-primary: #F5FAFD;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F1F5F9;
-  --border-subtle: #E2E8F0;
-  --ink-primary: #111B33;
-  --ink-secondary: #334155;
-  --ink-muted: #64748B;
-  --accent-primary: #2563EB;
-  --accent-hover: #1D4ED8;
-  --accent-tint: #EFF6FF;
+  --bg-subtle: #EEF6FB;
+  --border-subtle: #D6E5EE;
+  --ink-primary: #081426;
+  --ink-secondary: #11223A;
+  --ink-muted: #536579;
+  --accent-primary: #087FAD;
+  --accent-hover: #38BDF8;
+  --accent-tint: #EAF5FB;
 }
 
 html.dark {
@@ -28,6 +28,16 @@ html.dark {
 body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+html:not(.dark) body {
+  background-color: #F5FAFD;
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(56, 189, 248, 0.09), transparent 30rem),
+    radial-gradient(ellipse at 92% 42%, rgba(8, 127, 173, 0.055), transparent 34rem),
+    linear-gradient(rgba(8, 127, 173, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 127, 173, 0.018) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -43,6 +53,36 @@ body {
   white-space: nowrap;
   direction: ltr;
   vertical-align: middle;
+}
+
+.header-glass {
+  background: rgba(8, 20, 38, 0.7);
+  border-bottom-color: rgba(193, 221, 237, 0.18);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+  box-shadow: 0 8px 28px rgba(4, 15, 30, 0.12);
+}
+
+.cursor-dot {
+  position: fixed;
+  top: -40px;
+  left: -40px;
+  z-index: 60;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(56, 189, 248, 0.62);
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.22);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 140ms ease, top 75ms ease-out, left 75ms ease-out;
+  will-change: top, left;
+}
+
+.cursor-dot.is-active {
+  opacity: 1;
 }
 
 [hidden] {
@@ -114,49 +154,49 @@ html:not(.dark) .theme-icon-dark {
    Light-token pages (Home, About, Contact) — dark-mode colour mapping
 --------------------------------------------------------------------------- */
 html.dark .bg-light-surface {
-  background-color: #0B0D12 !important;
+  background-color: #081426 !important;
 }
 
 html.dark .bg-light-surface-container-low {
-  background-color: #12151C !important;
+  background-color: #0C1A2D !important;
 }
 
 html.dark .bg-light-surface-container,
 html.dark .bg-light-surface-container-lowest {
-  background-color: #181C24 !important;
+  background-color: #11223A !important;
 }
 
 html.dark .text-light-on-surface {
-  color: #F4F6FA !important;
+  color: #FFFFFF !important;
 }
 
 html.dark .text-light-on-surface-variant {
-  color: #B5BECC !important;
+  color: #C1CDD7 !important;
 }
 
 html.dark .text-light-primary,
 html.dark .hover\:text-light-primary:hover {
-  color: #60A5FA !important;
+  color: #38BDF8 !important;
 }
 
 html.dark .text-light-outline {
-  color: #8993A2 !important;
+  color: #9AABBB !important;
 }
 
 html.dark .border-light-outline-variant {
-  border-color: #353C47 !important;
+  border-color: #2A3D55 !important;
 }
 
 html.dark .border-light-outline-variant\/50 {
-  border-color: rgba(53, 60, 71, 0.5) !important;
+  border-color: rgba(42, 61, 85, 0.5) !important;
 }
 
 html.dark .border-light-outline-variant\/40 {
-  border-color: rgba(53, 60, 71, 0.4) !important;
+  border-color: rgba(42, 61, 85, 0.4) !important;
 }
 
 html.dark .bg-light-primary {
-  background-color: #60A5FA !important;
+  background-color: #38BDF8 !important;
 }
 
 html.dark .text-light-on-primary {
@@ -172,7 +212,7 @@ html.dark .placeholder\:text-light-on-surface-variant\/60::placeholder {
 }
 
 html.dark footer.bg-dark-surface\/10 {
-  background-color: rgba(24, 28, 36, 0.35) !important;
+  background-color: rgba(17, 34, 58, 0.55) !important;
 }
 
 /* ---------------------------------------------------------------------------
@@ -214,6 +254,10 @@ html.dark footer.bg-dark-surface\/10 {
   stroke-dasharray: 1200;
   stroke-dashoffset: 1200;
   animation: archDraw 16s ease-in-out infinite;
+}
+
+html:not(.dark) .arch-line {
+  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.16));
 }
 
 .arch-line-delay-1 {
@@ -272,8 +316,8 @@ html.dark footer.bg-dark-surface\/10 {
   left: -22vmax;
   background: radial-gradient(
     circle at center,
-    rgba(37, 99, 235, 0.15) 0%,
-    rgba(37, 99, 235, 0.05) 38%,
+    rgba(56, 189, 248, 0.13) 0%,
+    rgba(56, 189, 248, 0.045) 38%,
     transparent 68%
   );
   animation-duration: 15s, 30s;
@@ -286,8 +330,8 @@ html.dark footer.bg-dark-surface\/10 {
   bottom: -28vmax;
   background: radial-gradient(
     circle at center,
-    rgba(110, 126, 152, 0.11) 0%,
-    rgba(110, 126, 152, 0.04) 40%,
+    rgba(0, 229, 255, 0.075) 0%,
+    rgba(17, 34, 58, 0.055) 40%,
     transparent 70%
   );
   animation-duration: 19s, 34s;
@@ -301,8 +345,8 @@ html.dark footer.bg-dark-surface\/10 {
   left: 28%;
   background: radial-gradient(
     circle at center,
-    rgba(239, 246, 255, 0.12) 0%,
-    rgba(239, 246, 255, 0.04) 40%,
+    rgba(56, 189, 248, 0.06) 0%,
+    rgba(255, 255, 255, 0.035) 40%,
     transparent 70%
   );
   animation-duration: 13s, 24s;
@@ -312,8 +356,8 @@ html.dark footer.bg-dark-surface\/10 {
 html.dark .ambient-orb-1 {
   background: radial-gradient(
     circle at center,
-    rgba(96, 165, 250, 0.11) 0%,
-    rgba(96, 165, 250, 0.04) 38%,
+    rgba(56, 189, 248, 0.12) 0%,
+    rgba(56, 189, 248, 0.04) 38%,
     transparent 68%
   );
 }
@@ -321,8 +365,8 @@ html.dark .ambient-orb-1 {
 html.dark .ambient-orb-2 {
   background: radial-gradient(
     circle at center,
-    rgba(96, 165, 250, 0.13) 0%,
-    rgba(96, 165, 250, 0.04) 40%,
+    rgba(0, 229, 255, 0.09) 0%,
+    rgba(0, 229, 255, 0.035) 40%,
     transparent 70%
   );
 }
@@ -330,8 +374,8 @@ html.dark .ambient-orb-2 {
 html.dark .ambient-orb-3 {
   background: radial-gradient(
     circle at center,
-    rgba(37, 99, 235, 0.08) 0%,
-    rgba(37, 99, 235, 0.03) 40%,
+    rgba(8, 127, 173, 0.08) 0%,
+    rgba(8, 127, 173, 0.03) 40%,
     transparent 70%
   );
 }
@@ -368,7 +412,7 @@ html.dark .ambient-orb-3 {
 }
 
 .magnetic-btn:hover {
-  box-shadow: 0 10px 28px -8px rgba(37, 99, 235, 0.32);
+  box-shadow: 0 10px 28px -8px rgba(8, 127, 173, 0.32);
 }
 
 .magnetic-box {
@@ -391,7 +435,7 @@ html.dark .ambient-orb-3 {
   pointer-events: none;
   background: radial-gradient(
     280px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(96, 165, 250, 0.16),
+    rgba(0, 229, 255, 0.13),
     transparent 65%
   );
   opacity: 0;
@@ -545,6 +589,10 @@ html.dark .ambient-orb-3 {
   .ambient-orb {
     animation: none;
     opacity: 0.45;
+  }
+
+  .cursor-dot {
+    display: none;
   }
 
   .flip-inner,

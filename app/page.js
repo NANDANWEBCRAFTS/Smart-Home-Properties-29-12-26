@@ -344,7 +344,7 @@ export default function HomePage() {
                   href="/projects"
                   className="magnetic-btn inline-flex items-center font-label text-label-lg text-accent hover:text-accent-highlight"
                 >
-                  <span>View All Categories</span>
+                  <span>Explore Projects</span>
                 </Link>
               </div>
 
