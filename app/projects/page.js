@@ -57,12 +57,11 @@ export default function ProjectsPage() {
                 Explore Our Properties
               </h1>
               <p className="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
-                Discover residential and commercial property opportunities with Smart Home
-                Properties.
+                Discover residential, commercial, and agricultural land opportunities with
+                Smart Home Properties.
               </p>
               <p className="font-body text-body-sm text-dark-on-surface-variant max-w-prose">
-                The photography below illustrates residential and commercial property
-                categories.
+                The photography below illustrates the property categories we support.
               </p>
             </div>
           </section>

@@ -80,6 +80,15 @@ const SHOWCASE_CARDS = [
     cta: 'Explore Residential',
   },
   {
+    image: IMG.farmLands,
+    imageAlt: 'Green paddy fields in a rural landscape in Karnataka, India',
+    frontLabel: 'Land',
+    frontTitle: 'Farm Lands',
+    backTitle: 'Farm Lands',
+    backText: 'Explore agricultural land opportunities for cultivation and long-term ownership.',
+    cta: 'Explore Land',
+  },
+  {
     image: IMG.commTower1,
     imageAlt: 'Modern commercial office building sample',
     frontLabel: 'Commercial',
@@ -332,12 +341,11 @@ export default function HomePage() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
                 <div className="flex flex-col gap-gutter-xs">
                   <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
-                    Residential &amp; Commercial Perspectives
+                    Residential, Commercial &amp; Farm Land
                   </h2>
                   <p className="font-body text-body-sm text-dark-on-surface-variant">
-                    Representative architectural imagery illustrating our residential and
-                    commercial property focus. Move across the deck to browse, or tap a card
-                    for details.
+                    Browse representative residential, commercial, and agricultural land
+                    imagery. Move across the deck to browse, or tap a card for details.
                   </p>
                 </div>
                 <Link
