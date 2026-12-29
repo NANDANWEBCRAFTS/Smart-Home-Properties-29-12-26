@@ -68,9 +68,6 @@ export default function AboutPage() {
           <section className="reveal-section py-section-lg bg-light-surface text-light-on-surface">
             <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
               <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
-                <span className="font-label text-label-md uppercase text-light-primary tracking-widest">
-                  Company Overview
-                </span>
                 <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                   Grounded Real Estate Expertise
                 </h2>

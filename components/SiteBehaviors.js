@@ -42,6 +42,104 @@ export default function SiteBehaviors() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(pointer: fine)').matches;
 
+    // Scroll the showcase deck while the pointer rests near either edge.
+    const showcaseDeck = document.querySelector('.showcase-deck');
+    if (showcaseDeck) {
+      const showcaseCards = Array.from(showcaseDeck.querySelectorAll('.showcase-card'));
+      const cardsPerCopy = showcaseCards.length / 3;
+      let loopWidth = showcaseCards[cardsPerCopy]?.offsetLeft - showcaseCards[0]?.offsetLeft;
+      if (loopWidth > 0) showcaseDeck.scrollLeft = loopWidth;
+
+      let edgeFrame = null;
+      const updateShowcaseEdges = () => {
+        edgeFrame = null;
+        const bounds = showcaseDeck.getBoundingClientRect();
+        if (!bounds.width) return;
+        const curveDepth = parseFloat(
+          window.getComputedStyle(showcaseDeck).getPropertyValue('--curve-depth'),
+        ) || 0;
+        showcaseCards.forEach((card) => {
+          const cardBounds = card.getBoundingClientRect();
+          const center = cardBounds.left + cardBounds.width / 2;
+          const across = Math.max(-1, Math.min(1, ((center - bounds.left) / bounds.width - 0.5) * 2));
+          const curveY = curveDepth * (1 - Math.sqrt(Math.max(0, 1 - across * across)));
+          const curveRotation = (Math.asin(across) / (Math.PI / 2)) * 13;
+          const fadeDistance = cardBounds.width * 1.15;
+          const edgeDistance = Math.min(center - bounds.left, bounds.right - center);
+          const visibility = Math.max(0, Math.min(1, edgeDistance / fadeDistance));
+          card.style.setProperty('--curve-y', `${curveY.toFixed(1)}px`);
+          card.style.setProperty('--curve-rotation', `${curveRotation.toFixed(2)}deg`);
+          card.style.setProperty('--edge-opacity', visibility.toFixed(3));
+        });
+      };
+      const handleDeckScroll = () => {
+        if (loopWidth > 0) {
+          while (showcaseDeck.scrollLeft < loopWidth * 0.5) {
+            showcaseDeck.scrollLeft += loopWidth;
+          }
+          while (showcaseDeck.scrollLeft > loopWidth * 1.5) {
+            showcaseDeck.scrollLeft -= loopWidth;
+          }
+        }
+        if (edgeFrame === null) edgeFrame = window.requestAnimationFrame(updateShowcaseEdges);
+      };
+      const handleDeckResize = () => {
+        loopWidth = showcaseCards[cardsPerCopy]?.offsetLeft - showcaseCards[0]?.offsetLeft;
+        if (loopWidth > 0) showcaseDeck.scrollLeft = loopWidth;
+        handleDeckScroll();
+      };
+      updateShowcaseEdges();
+      showcaseDeck.addEventListener('scroll', handleDeckScroll, { passive: true });
+      window.addEventListener('resize', handleDeckResize);
+      cleanups.push(() => {
+        if (edgeFrame !== null) window.cancelAnimationFrame(edgeFrame);
+        showcaseDeck.removeEventListener('scroll', handleDeckScroll);
+        window.removeEventListener('resize', handleDeckResize);
+      });
+
+      let pointerX = null;
+      let frame = null;
+      const steerDeck = () => {
+        if (pointerX === null) {
+          frame = null;
+          return;
+        }
+        const bounds = showcaseDeck.getBoundingClientRect();
+        const position = (pointerX - bounds.left) / bounds.width;
+        let distance = 0;
+        if (position < 0.3) distance = -(1.5 + ((0.3 - position) / 0.3) * 0.95);
+        if (position > 0.7) distance = 1.5 + ((position - 0.7) / 0.3) * 0.95;
+
+        if (!distance) {
+          frame = null;
+          return;
+        }
+        const previousScroll = showcaseDeck.scrollLeft;
+        showcaseDeck.scrollLeft += distance;
+        if (showcaseDeck.scrollLeft === previousScroll) {
+          frame = null;
+          return;
+        }
+        frame = window.requestAnimationFrame(steerDeck);
+      };
+      const handleDeckMove = (event) => {
+        pointerX = event.clientX;
+        if (frame === null) frame = window.requestAnimationFrame(steerDeck);
+      };
+      const handleDeckLeave = () => {
+        pointerX = null;
+      };
+
+      showcaseDeck.addEventListener('mousemove', handleDeckMove);
+      showcaseDeck.addEventListener('mouseleave', handleDeckLeave);
+      cleanups.push(() => {
+        pointerX = null;
+        if (frame !== null) window.cancelAnimationFrame(frame);
+        showcaseDeck.removeEventListener('mousemove', handleDeckMove);
+        showcaseDeck.removeEventListener('mouseleave', handleDeckLeave);
+      });
+    }
+
     // Magnetic buttons
     if (!prefersReduced && finePointer) {
       document.querySelectorAll('.magnetic-btn').forEach((btn) => {
@@ -113,17 +211,22 @@ export default function SiteBehaviors() {
 
     // Flip cards
     document.querySelectorAll('.flip-card').forEach((card) => {
-      const front = card.querySelector('.flip-face:not(.flip-back)');
-      const back = card.querySelector('.flip-back');
-      const backLink = back ? back.querySelector('a') : null;
-
       const setFlipped = (flipped) => {
-        card.classList.toggle('is-flipped', flipped);
-        // Expose only the visible face to assistive tech, and make the CTA
-        // link tabbable only while the back face is showing.
-        if (front) front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
-        if (back) back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
-        if (backLink) backLink.tabIndex = flipped ? 0 : -1;
+        const loopIndex = card.dataset.loopIndex;
+        const relatedCards = loopIndex
+          ? document.querySelectorAll(`.showcase-card[data-loop-index="${loopIndex}"]`)
+          : [card];
+        relatedCards.forEach((relatedCard) => {
+          relatedCard.classList.toggle('is-flipped', flipped);
+          const front = relatedCard.querySelector('.flip-face:not(.flip-back)');
+          const back = relatedCard.querySelector('.flip-back');
+          const backLink = back?.querySelector('a');
+          if (front) front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+          if (back) back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+          if (backLink) {
+            backLink.tabIndex = flipped && relatedCard.dataset.loopCopy === '1' ? 0 : -1;
+          }
+        });
       };
 
       const handleClick = (event) => {

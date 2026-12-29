@@ -69,7 +69,7 @@ export default function Header() {
             <span className="font-headline text-title-md text-dark-on-surface tracking-wide leading-tight">
               SMART HOME
             </span>
-            <span className="font-label text-label-sm text-accent uppercase tracking-widest leading-tight">
+            <span className="font-label text-label-sm text-dark-on-surface uppercase tracking-widest leading-tight">
               Properties
             </span>
           </div>

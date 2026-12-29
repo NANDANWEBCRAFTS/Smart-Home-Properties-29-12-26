@@ -53,9 +53,6 @@ export default function ProjectsPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/70 to-dark-surface/50" />
             <div className="relative z-10 max-w-7xl mx-auto w-full px-gutter-md md:px-gutter-xl pt-28 pb-section-md flex flex-col gap-gutter-md">
-              <span className="font-label text-label-md uppercase text-accent tracking-widest">
-                Property Portfolio
-              </span>
               <h1 className="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
                 Explore Our Properties
               </h1>

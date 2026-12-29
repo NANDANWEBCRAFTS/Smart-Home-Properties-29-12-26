@@ -2,7 +2,6 @@ import Link from 'next/link';
 import ArchitectureBackdrop from '@/components/ArchitectureBackdrop';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
-import { PropertySearchForm } from '@/components/PropertySearch';
 import SocialLinks from '@/components/SocialLinks';
 import { IMG } from '@/lib/images';
 import { buildPageJsonLd } from '@/lib/schema';
@@ -100,6 +99,66 @@ const SHOWCASE_CARDS = [
       'Accessible retail fronts and commercial development opportunities in Chennai.',
     cta: 'Explore Commercial',
   },
+  {
+    image: IMG.resVilla2,
+    imageAlt: 'Contemporary family villa surrounded by landscaped greenery',
+    frontLabel: 'Residential',
+    frontTitle: 'Contemporary Villas',
+    backTitle: 'Contemporary Villas',
+    backText:
+      'Explore modern homes designed around comfortable family living and considered architecture.',
+    cta: 'Explore Residential',
+  },
+  {
+    image: IMG.commHub3,
+    imageAlt: 'Modern commercial hub with contemporary glass architecture',
+    frontLabel: 'Commercial',
+    frontTitle: 'Business Hubs',
+    backTitle: 'Business Hubs',
+    backText:
+      'Discover commercial spaces suited to growing teams, services, and business communities.',
+    cta: 'Explore Commercial',
+  },
+  {
+    image: IMG.aboutHero,
+    imageAlt: 'Modern residential architecture framed by landscaped greenery',
+    frontLabel: 'Residential',
+    frontTitle: 'Landscaped Residences',
+    backTitle: 'Landscaped Residences',
+    backText:
+      'Consider homes that pair contemporary architecture with welcoming outdoor spaces.',
+    cta: 'Explore Residential',
+  },
+  {
+    image: IMG.visionArchitecture,
+    imageAlt: 'Contemporary architectural concept with a sculpted modern facade',
+    frontLabel: 'Architecture',
+    frontTitle: 'Modern Design',
+    backTitle: 'Modern Design',
+    backText:
+      'Explore architectural ideas focused on practical spaces and a distinctive modern character.',
+    cta: 'Explore Projects',
+  },
+  {
+    image: IMG.introResidence,
+    imageAlt: 'Independent residential home with a contemporary exterior',
+    frontLabel: 'Residential',
+    frontTitle: 'Independent Homes',
+    backTitle: 'Independent Homes',
+    backText:
+      'Find residential opportunities with the privacy and flexibility of independent living.',
+    cta: 'Explore Residential',
+  },
+  {
+    image: IMG.contactStudio,
+    imageAlt: 'Bright contemporary interior with professional workspace details',
+    frontLabel: 'Commercial',
+    frontTitle: 'Workspaces',
+    backTitle: 'Commercial Workspaces',
+    backText:
+      'Browse workspace opportunities designed for focused work and growing businesses.',
+    cta: 'Explore Commercial',
+  },
 ];
 
 export default function HomePage() {
@@ -117,19 +176,30 @@ export default function HomePage() {
         <main className="relative z-10 flex-1">
           {/* A. Hero Section */}
           <section className="relative min-h-[88vh] flex items-center bg-dark-surface text-dark-on-surface overflow-hidden">
-            <img
-              src={IMG.heroVilla}
-              alt="Contemporary architectural residential villa in Chennai at golden hour"
-              className="absolute inset-0 w-full h-full object-cover opacity-55"
-              fetchPriority="high"
-            />
+            <div className="hero-image-rotator" aria-hidden="true">
+              <img
+                src={IMG.heroVilla}
+                alt=""
+                className="hero-image hero-image-1"
+                fetchPriority="high"
+              />
+              <img
+                src={IMG.resVilla2}
+                alt=""
+                className="hero-image hero-image-2"
+                loading="lazy"
+              />
+              <img
+                src={IMG.commHub3}
+                alt=""
+                className="hero-image hero-image-3"
+                loading="lazy"
+              />
+            </div>
             <div className="absolute inset-0 bg-gradient-to-r from-dark-surface-container-lowest/95 via-dark-surface/80 to-dark-surface/40" />
 
             <div className="relative z-10 max-w-7xl mx-auto w-full px-gutter-md md:px-gutter-xl pt-28 pb-section-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
               <div className="lg:col-span-10 flex flex-col gap-gutter-lg">
-                <span className="font-label text-label-md uppercase text-accent tracking-widest">
-                  Chennai Real Estate &amp; Property Development
-                </span>
                 <h1 className="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
                   Building Trust. Finding Homes. Shaping Tomorrow.
                 </h1>
@@ -155,10 +225,6 @@ export default function HomePage() {
               </div>
 
             </div>
-          </section>
-
-          <section className="relative z-30 -mt-gutter-xl mx-auto w-full max-w-7xl px-gutter-md md:px-gutter-xl">
-            <PropertySearchForm compact />
           </section>
 
           {/* B. Company Introduction */}
@@ -265,16 +331,13 @@ export default function HomePage() {
             <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
                 <div className="flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-md uppercase text-accent tracking-widest">
-                    Architectural Showcase
-                  </span>
                   <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
                     Residential &amp; Commercial Perspectives
                   </h2>
                   <p className="font-body text-body-sm text-dark-on-surface-variant">
                     Representative architectural imagery illustrating our residential and
-                    commercial property focus. Hover the deck to align and colour the cards,
-                    or tap a card for details.
+                    commercial property focus. Move across the deck to browse, or tap a card
+                    for details.
                   </p>
                 </div>
                 <Link
@@ -286,14 +349,17 @@ export default function HomePage() {
               </div>
 
               <div className="showcase-deck">
-                {SHOWCASE_CARDS.map((card) => (
+                {[0, 1, 2].flatMap((copyIndex) => SHOWCASE_CARDS.map((card, cardIndex) => (
                   <div
-                    key={card.frontTitle}
+                    key={`${copyIndex}-${card.frontTitle}`}
                     className="showcase-card flip-card perspective-1000 h-80 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                    tabIndex={0}
+                    tabIndex={copyIndex === 1 ? 0 : -1}
                     role="group"
                     aria-roledescription="flip card"
                     aria-label={`${card.frontTitle} — press Enter or Space to reveal ${card.backTitle} details`}
+                    aria-hidden={copyIndex !== 1}
+                    data-loop-copy={copyIndex}
+                    data-loop-index={cardIndex + 1}
                   >
                     <div className="flip-inner relative w-full h-full">
                       <div className="flip-face absolute inset-0 rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container group">
@@ -338,7 +404,7 @@ export default function HomePage() {
                       </div>
                     </div>
                   </div>
-                ))}
+                )))}
               </div>
             </div>
           </section>

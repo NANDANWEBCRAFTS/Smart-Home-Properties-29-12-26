@@ -46,9 +46,6 @@ export default function ContactPage() {
           {/* A. Contact Hero */}
           <section className="pt-28 pb-section-md bg-dark-surface text-dark-on-surface border-b border-dark-outline-variant">
             <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-md">
-              <span className="font-label text-label-md uppercase text-accent tracking-widest">
-                Get In Touch
-              </span>
               <h1 className="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
                 Let&apos;s Find the Right Property for You.
               </h1>
