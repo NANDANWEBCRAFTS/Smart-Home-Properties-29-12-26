@@ -74,7 +74,7 @@ export default function AboutPage() {
               </div>
               <div className="lg:col-span-7 flex flex-col gap-gutter-md">
                 <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-                  Operating from Attanthangal, Chennai, Smart Home Properties supports every
+                  Operating from Red Hills, Chennai, Smart Home Properties supports every
                   residential and commercial property conversation. Our work spans buying and selling residential plots, buying and selling
                   constructed houses, commercial property opportunities, and land
                   development.

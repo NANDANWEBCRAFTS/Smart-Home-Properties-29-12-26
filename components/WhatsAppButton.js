@@ -10,7 +10,7 @@ const FAQS = [
   },
   {
     question: 'Where are you located?',
-    answer: `Our office is in Attanthangal, Chennai. You can call ${SITE.phoneDisplay} for directions or to arrange a visit.`,
+    answer: `Our office is in Red Hills, Chennai. You can call ${SITE.phoneDisplay} for directions or to arrange a visit.`,
   },
   {
     question: 'How do I enquire about a project?',

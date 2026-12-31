@@ -258,7 +258,7 @@ export default function HomePage() {
                 </h2>
                 <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
                   Smart Home Properties is a real estate and property development company
-                  based in Attanthangal, Chennai. We work closely with individuals, families,
+                  based in Red Hills, Chennai. We work closely with individuals, families,
                   and businesses to make every property
                   decision clear and dependable.
                 </p>
@@ -425,7 +425,7 @@ export default function HomePage() {
                   Visit Our Office
                 </span>
                 <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-                  Attanthangal, Chennai
+                  Red Hills, Chennai
                 </h2>
               </div>
 

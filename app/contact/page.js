@@ -10,7 +10,7 @@ import { SITE } from '@/lib/site';
 
 const TITLE = 'Contact Us — Smart Home Properties | Chennai Real Estate';
 const DESCRIPTION =
-  'Contact Smart Home Properties in Attanthangal, Chennai to enquire about residential plots, constructed houses, commercial properties and land development.';
+  'Contact Smart Home Properties in Red Hills, Chennai to enquire about residential plots, constructed houses, commercial properties and land development.';
 
 export const metadata = buildPageMetadata({
   title: TITLE,

@@ -59,7 +59,7 @@ export const metadata = {
     'constructed houses Chennai',
     'commercial properties Chennai',
     'land development Tamil Nadu',
-    'buy sell plots Attanthangal',
+    'buy sell plots Red Hills',
   ],
   alternates: { canonical: '/' },
   openGraph: {

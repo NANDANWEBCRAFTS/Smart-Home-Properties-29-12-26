@@ -131,7 +131,7 @@ On a valid submission it sends JSON to `POST /api/enquiry`:
   "phone": "+91 98765 43210",
   "email": "meera.krishnan@example.com",
   "propertyType": "Residential",
-  "message": "Looking for a 2,400 sq ft residential plot in Attanthangal, Chennai."
+  "message": "Looking for a 2,400 sq ft residential plot in Red Hills, Chennai."
 }
 ```
 
