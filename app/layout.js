@@ -60,6 +60,7 @@ export const metadata = {
     'commercial properties Chennai',
     'land development Tamil Nadu',
     'buy sell plots Red Hills',
+    'property services Kolathur',
   ],
   alternates: { canonical: '/' },
   openGraph: {

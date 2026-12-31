@@ -24,7 +24,7 @@ export default function NotFound() {
           </h1>
           <p className="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
             The page you are looking for may have moved. Explore our residential and
-            commercial property categories, or contact our team in Red Hills, Chennai.
+            commercial property categories, or contact our team in Red Hills or Kolathur, Chennai.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
             <Link

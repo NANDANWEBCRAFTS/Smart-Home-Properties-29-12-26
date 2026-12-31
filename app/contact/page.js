@@ -10,7 +10,7 @@ import { SITE } from '@/lib/site';
 
 const TITLE = 'Contact Us — Smart Home Properties | Chennai Real Estate';
 const DESCRIPTION =
-  'Contact Smart Home Properties in Red Hills, Chennai to enquire about residential plots, constructed houses, commercial properties and land development.';
+  'Contact Smart Home Properties at our Red Hills and Kolathur offices in Chennai to enquire about residential plots, constructed houses, commercial properties and land development.';
 
 export const metadata = buildPageMetadata({
   title: TITLE,
@@ -63,13 +63,36 @@ export default function ContactPage() {
               <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
                 <div className="relative min-h-[320px] overflow-hidden rounded-xl border border-light-outline-variant bg-dark-surface-container">
                   <iframe
-                    title="Smart Home Properties Location on Google Maps"
-                    src={SITE.mapsEmbedUrl}
+                    title={`${SITE.primaryOffice.name} map`}
+                    src={SITE.primaryOffice.mapsEmbedUrl}
                     className="absolute inset-0 h-full w-full border-0"
                     loading="lazy"
                     allowFullScreen
                     referrerPolicy="no-referrer-when-downgrade"
                   />
+                  <a
+                    href={SITE.primaryOffice.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute left-gutter-sm top-gutter-sm z-10 rounded-md bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-sm text-light-primary shadow-md hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                  >
+                    View on Google Maps
+                  </a>
+                </div>
+                <div className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+                  <h2 className="font-headline text-headline-sm text-light-on-surface">
+                    Our Offices
+                  </h2>
+                  {SITE.offices.map((office) => (
+                    <div key={office.name} className="flex flex-col gap-gutter-xs">
+                      <h3 className="font-label text-label-md text-light-on-surface">
+                        {office.name}
+                      </h3>
+                      <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                        {office.address.full}
+                      </p>
+                    </div>
+                  ))}
                 </div>
                 <SocialLinks />
               </div>

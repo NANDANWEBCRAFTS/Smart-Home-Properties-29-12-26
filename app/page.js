@@ -258,7 +258,7 @@ export default function HomePage() {
                 </h2>
                 <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
                   Smart Home Properties is a real estate and property development company
-                  based in Red Hills, Chennai. We work closely with individuals, families,
+                  based in Red Hills and Kolathur, Chennai. We work closely with individuals, families,
                   and businesses to make every property
                   decision clear and dependable.
                 </p>
@@ -422,48 +422,53 @@ export default function HomePage() {
             <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-md uppercase text-light-primary tracking-widest">
-                  Visit Our Office
+                  Visit Our Offices
                 </span>
                 <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-                  Red Hills, Chennai
+                  Red Hills &amp; Kolathur, Chennai
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
                 <div className="magnetic-box lg:col-span-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
                   <div className="flex flex-col gap-gutter-md">
-                    <div className="flex items-center justify-between">
-                      <span className="font-label text-label-md uppercase text-light-primary">
-                        SMART HOME PROPERTIES
-                      </span>
-                    </div>
-                    <p className="font-body text-body-lg text-light-on-surface text-pretty">
-                      {SITE.address.full}
-                    </p>
+                    <span className="font-label text-label-md uppercase text-light-primary">
+                      SMART HOME PROPERTIES
+                    </span>
+                    {SITE.offices.map((office) => (
+                      <div key={office.name} className="flex flex-col gap-gutter-xs">
+                        <h3 className="font-label text-label-md text-light-on-surface">
+                          {office.name}
+                        </h3>
+                        <p className="font-body text-body-md text-light-on-surface text-pretty">
+                          {office.address.full}
+                        </p>
+                      </div>
+                    ))}
                     <p className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
                       {SITE.phoneDisplay}
                     </p>
                     <SocialLinks />
                   </div>
-                  <a
-                    href={SITE.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:text-dark-primary"
-                  >
-                    <span>View on Google Maps</span>
-                  </a>
                 </div>
 
                 <div className="magnetic-box lg:col-span-7 relative min-h-[340px] rounded-xl overflow-hidden border border-light-outline-variant bg-dark-surface-container">
                   <iframe
-                    title="Smart Home Properties Location on Google Maps"
-                    src={SITE.mapsEmbedUrl}
+                    title={`${SITE.primaryOffice.name} map`}
+                    src={SITE.primaryOffice.mapsEmbedUrl}
                     className="w-full h-full min-h-[340px] border-0"
                     loading="lazy"
                     allowFullScreen
                     referrerPolicy="no-referrer-when-downgrade"
                   />
+                  <a
+                    href={SITE.primaryOffice.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute left-gutter-sm top-gutter-sm z-10 rounded-md bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-sm text-light-primary shadow-md hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                  >
+                    View on Google Maps
+                  </a>
                 </div>
               </div>
             </div>

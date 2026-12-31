@@ -78,14 +78,16 @@ export default function Footer({ tone = 'light' }) {
           <span className={`font-label text-label-md uppercase ${t.label}`}>
             Contact &amp; Social
           </span>
-          <a
-            href={SITE.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`font-body text-body-sm ${t.link}`}
-          >
-            {SITE.address.full}
-          </a>
+          {SITE.offices.map((office) => (
+            <div key={office.name} className="flex flex-col gap-gutter-xs">
+              <span className={`font-label text-label-sm ${t.label}`}>
+                {office.name}
+              </span>
+              <span className={`font-body text-body-sm ${t.link}`}>
+                {office.address.full}
+              </span>
+            </div>
+          ))}
           <a
             href={SITE.phoneHref}
             className={`font-label text-label-md ${t.phone} tabular-nums self-start`}
